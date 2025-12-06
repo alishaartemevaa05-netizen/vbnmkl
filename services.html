@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Услуги визажиста | Алина Артемьева</title>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+       integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" 
+       referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/css/lightgallery-bundle.min.css">
+    <style>
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+        
+        body, html {
+            width: 100%; 
+            height: 100%;
+            font-family: 'Raleway', 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+            cursor: auto; 
+        }
+
+        /* Навигация */
+        nav {
+            position: fixed;
+            top: 0; 
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li {
+            position: relative;
+            cursor: pointer;
+            padding: 8px 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #e11d48;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a.active::after,
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+        }
+
+        nav ul ul {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 8px 12px;
+            border-radius: 6px;
+            min-width: 200px;
+        }
+
+        nav ul li:hover > ul {
+            display: block;
+        }
+
+        /* Заголовок страницы */
+        .page-header {
+            min-height: 40vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.388), rgba(0, 0, 0, 0.7)), url('kosmetika-chernyi-fon-kisti-lak-puzhra-teni-pomada-rumiana.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            margin-bottom: 60px;
+        }
+
+        .page-title {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #e11d48, #e11d48);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Секции услуг */
+        .service-section {
+            padding: 80px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .service-section:nth-child(odd) {
+            background: rgba(20, 20, 20, 0.8);
+        }
+
+        .service-section:nth-child(even) {
+            background: rgba(10, 10, 10, 0.8);
+        }
+
+        .service-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: #e11d48;
+            margin-bottom: 20px;
+        }
+
+        .service-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .service-subtitle {
+            font-size: 1.1rem;
+            color: #ccc;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .service-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .service-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 25px;
+        }
+
+        .service-features li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .service-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #e11d48;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: rgba(225, 29, 72, 0.2);
+            color: #e11d48;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-top: 25px;
+            border: 1px solid rgba(225, 29, 72, 0.3);
+        }
+
+        /* Галерея работ */
+        .service-gallery {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            height: 500px;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .gallery-item.active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 1;
+        }
+
+        .gallery-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .gallery-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-dot.active {
+            background: #e11d48;
+            transform: scale(1.3);
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .gallery-nav:hover {
+            background: #e11d48;
+        }
+
+        .gallery-nav.prev {
+            left: 20px;
+        }
+
+        .gallery-nav.next {
+            right: 20px;
+        }
+
+        /* Кнопка записи */
+        .service-book-btn {
+            display: inline-block;
+            background: #e11d48;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .service-book-btn:hover {
+            background: #be123c;
+            box-shadow: 0 10px 25px rgba(225, 29, 72, 0.4);
+        }
+
+        /* Подвал */
+        .page-footer {
+            background: #0a0a0a;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 60px;
+        }
+
+        .page-footer .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .social-links .item {
+            margin: 0;
+        }
+
+        .social-links .link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .social-links .link:hover {
+            background: #e11d48;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .footer-content {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .footer-content p {
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: #ccc;
+        }
+
+        .footer-content p:first-child {
+            color: #e11d48;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .branding {
+            font-size: 14px;
+            color: #666;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+            width: 100%;
+        }
+
+        .branding a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .service-content {
+                gap: 40px;
+            }
+            
+            .service-gallery {
+                height: 400px;
+            }
+            
+            .page-title {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 8px 16px;
+            }
+
+            nav ul {
+                gap: 10px;
+            }
+
+            nav ul li {
+                padding: 6px 8px;
+                font-size: 14px;
+            }
+
+            .page-header {
+                min-height: 30vh;
+                padding-top: 70px;
+            }
+
+            .page-title {
+                font-size: 2.8rem;
+            }
+
+            .page-subtitle {
+                font-size: 1rem;
+                padding: 0 15px;
+            }
+
+            .service-section {
+                padding: 60px 15px;
+            }
+
+            .service-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .service-title {
+                font-size: 2rem;
+            }
+
+            .service-gallery {
+                height: 350px;
+                order: -1;
+            }
+
+            .gallery-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            nav ul li {
+                padding: 4px 6px;
+                font-size: 12px;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+
+            .service-title {
+                font-size: 1.8rem;
+            }
+
+            .service-description {
+                font-size: 1rem;
+            }
+
+            .service-gallery {
+                height: 300px;
+            }
+
+            .price-tag {
+                font-size: 1.1rem;
+                padding: 8px 20px;
+            }
+
+            .service-book-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+
+            .page-footer {
+                padding: 30px 15px;
+            }
+
+            .social-links .link {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .footer-content p {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .service-title {
+                font-size: 1.6rem;
+            }
+            
+            .service-gallery {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav>
+        <ul>
+            <li><a href="index.html#main">Главная</a></li>
+            <li><a href="index.html#about">Обо мне</a></li>
+            <li><a href="#services" class="active">Услуги</a>
+                <ul>
+                    <li><a href="#wedding">Свадебный макияж</a></li>
+                    <li><a href="#day">Дневной макияж</a></li>
+                    <li><a href="#creative">Креативный макияж</a></li>
+                    <li><a href="#evening">Вечерний макияж</a></li>
+                </ul>
+            </li>
+            <li><a href="portfolio.html#portfolio">Портфолио</a></li>
+            <li><a href="contacts.html#contacts">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <!-- Заголовок страницы -->
+    <section class="page-header">
+        <div>
+            <h1 class="page-title fade-in-up">Услуги</h1>
+            <p class="page-subtitle fade-in-up">Каждый макияж — это индивидуальная работа, созданная с учетом ваших особенностей, предпочтений и настроения. Я помогу подчеркнуть вашу естественную красоту или создать смелый образ для особого события.</p>
+        </div>
+    </section>
+
+    <!-- Свадебный макияж -->
+    <section id="wedding" class="service-section">
+        <div class="service-container">
+            <div class="service-header">
+                <div class="service-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h2 class="service-title">Свадебный макияж</h2>
+                <p class="service-subtitle">Идеальный образ для самого важного дня в вашей жизни — стойкий, фотогеничный и подчеркивающий вашу природную красоту.</p>
+            </div>
+            
+            <div class="service-content">
+                <div class="service-description">
+                    <p>Свадебный макияж — это не просто красивый макияж, это искусство создания образа, который будет выглядеть безупречно на протяжении всего дня и в любых условиях. Я использую профессиональные стойкие косметические средства, которые выдержат и волнение, и слезы радости, и активные танцы.</p>
+                    
+                    <p>Перед свадьбой я провожу пробную сессию, на которой мы создаем идеальный образ, соответствующий вашему платью, прическе и личным предпочтениям. Я учитываю все нюансы: освещение в загсе, фотосессию на улице и праздник в ресторане.</p>
+                    
+                    <ul class="service-features">
+                        <li>Пробная сессия (1,5-2 часа)</li>
+                        <li>Свадебный день (выезд к невесте)</li>
+                        <li>Использование профессиональной стойкой косметики</li>
+                        <li>Консультация по уходу за кожей перед свадьбой</li>
+                        <li>Макияж для фотосессии и видеосъемки</li>
+                    </ul>
+                    
+                    <div class="price-tag">от 150 BYN</div>
+                    
+                    <a href="index.html#appointment" class="service-book-btn">Записаться на пробную сессию</a>
+                </div>
+                
+                <div class="service-gallery" id="wedding-gallery">
+                    <img src="5296629892671803488.jpg" alt="Свадебный макияж" class="gallery-item active">
+                    <img src="51609f0f-f0fe-405e-b2ab-6efe56de20e9.jpg" alt="Свадебный макияж 2" class="gallery-item">
+                    <img src="8d67256e-4ca5-4f4e-8504-1d85842eef35.jpg" alt="Свадебный макияж 3" class="gallery-item">
+                    <img src="f340de6d-3f53-49bc-b94b-ed8e95afa927.jpg" alt="Свадебный макияж 4" class="gallery-item">
+                    <img src="bbf249fa-bbd8-43e1-8c19-78452f3a24be.jpg" alt="Свадебный макияж 5" class="gallery-item">
+                    <img src="5296629892671803477.jpg" alt="Свадебный макияж 6" class="gallery-item">
+                    
+                    <button class="gallery-nav prev">‹</button>
+                    <button class="gallery-nav next">›</button>
+                    
+                    <div class="gallery-controls">
+                        <div class="gallery-dot active" data-index="0"></div>
+                        <div class="gallery-dot" data-index="1"></div>
+                        <div class="gallery-dot" data-index="2"></div>
+                        <div class="gallery-dot" data-index="3"></div>
+                        <div class="gallery-dot" data-index="4"></div>
+                        <div class="gallery-dot" data-index="5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Дневной макияж -->
+    <section id="day" class="service-section">
+        <div class="service-container">
+            <div class="service-header">
+                <div class="service-icon">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <h2 class="service-title">Дневной макияж</h2>
+                <p class="service-subtitle">Естественный, легкий макияж для повседневной жизни, деловых встреч или встречи с друзьями. Подчеркивает вашу красоту без излишеств.</p>
+            </div>
+            
+            <div class="service-content">
+                <div class="service-gallery" id="day-gallery">
+                    <img src="dbc65091-04a7-49e1-a989-0ba1db017197.jpg" alt="Дневной макияж" class="gallery-item active">
+                    <img src="5296629892671803556.jpg" alt="Дневной макияж 2" class="gallery-item">
+                    <img src="5296629892671803554.jpg" alt="Дневной макияж 3" class="gallery-item">
+                    
+                    <button class="gallery-nav prev">‹</button>
+                    <button class="gallery-nav next">›</button>
+                    
+                    <div class="gallery-controls">
+                        <div class="gallery-dot active" data-index="0"></div>
+                        <div class="gallery-dot" data-index="1"></div>
+                        <div class="gallery-dot" data-index="2"></div>
+                    </div>
+                </div>
+                
+                <div class="service-description">
+                    <p>Дневной макияж — это искусство выглядеть свежо и ухоженно, не перегружая лицо косметикой. Он идеально подходит для работы, учебы, встреч с друзьями или просто для того, чтобы чувствовать себя уверенно каждый день.</p>
+                    
+                    <p>Я научу вас правильно подбирать оттенки под ваш цветотип, скрывать небольшие недостатки и подчеркивать достоинства. Вы получите не только красивый макияж, но и ценные советы по самостоятельному повторению этого образа дома.</p>
+                    
+                    <ul class="service-features">
+                        <li>Анализ цветотипа и особенностей лица</li>
+                        <li>Подбор идеальных оттенков для дневного макияжа</li>
+                        <li>Техники естественного макияжа "no-makeup"</li>
+                        <li>Мастер-класс по повторению образа дома</li>
+                        <li>Рекомендации по уходу за кожей</li>
+                    </ul>
+                    
+                    <div class="price-tag">от 70 BYN</div>
+                    
+                    <a href="index.html#appointment" class="service-book-btn">Записаться на дневной макияж</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Креативный макияж -->
+    <section id="creative" class="service-section">
+        <div class="service-container">
+            <div class="service-header">
+                <div class="service-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h2 class="service-title">Креативный макияж</h2>
+                <p class="service-subtitle">Смелые эксперименты, яркие цвета и нестандартные решения для фотосессий, тематических вечеринок, выступлений или просто когда хочется выделиться.</p>
+            </div>
+            
+            <div class="service-content">
+                <div class="service-description">
+                    <p>Креативный макияж — это возможность выразить свою индивидуальность, проявить фантазию и создать по-настоящему уникальный образ. Я работаю с различными техниками: графический макияж, художественная роспись, глиттер, стразы и многое другое.</p>
+                    
+                    <p>Если у вас есть конкретная идея — я помогу ее реализовать. Если идей нет — я предложу несколько вариантов, соответствующих событию и вашему стилю. Креативный макияж — это всегда совместное творчество!</p>
+                    
+                    <ul class="service-features">
+                        <li>Разработка уникального образа</li>
+                        <li>Работа с яркими пигментами и спецэффектами</li>
+                        <li>Графический макияж и художественная роспись</li>
+                        <li>Использование страз, глиттера, нестандартных текстур</li>
+                        <li>Макияж для тематических фотосессий</li>
+                    </ul>
+                    
+                    <div class="price-tag">от 100 BYN</div>
+                    
+                    <a href="index.html#appointment" class="service-book-btn">Обсудить креативный образ</a>
+                </div>
+                
+                <div class="service-gallery" id="creative-gallery">
+                    <img src="5296629892671803623.jpg" alt="Креативный макияж" class="gallery-item active">
+                    <img src="5296629892671803621.jpg" alt="Креативный макияж 2" class="gallery-item">
+                    <img src="5296629892671803608.jpg" alt="Креативный макияж 3" class="gallery-item">
+                     <img src="5296629892671803626.jpg" alt="Креативный макияж 4" class="gallery-item">
+                    <img src="5296629892671803625.jpg" alt="Креативный макияж 5" class="gallery-item">
+                     <img src="5296629892671803648.jpg" alt="Креативный макияж 6" class="gallery-item">
+                    <img src="5296629892671803638.jpg" alt="Креативный макияж 7" class="gallery-item">
+                    
+                    <button class="gallery-nav prev">‹</button>
+                    <button class="gallery-nav next">›</button>
+                    
+                    <div class="gallery-controls">
+                        <div class="gallery-dot active" data-index="0"></div>
+                        <div class="gallery-dot" data-index="1"></div>
+                        <div class="gallery-dot" data-index="2"></div>
+                        <div class="gallery-dot" data-index="3"></div>
+                        <div class="gallery-dot" data-index="4"></div>
+                        <div class="gallery-dot" data-index="5"></div>
+                        <div class="gallery-dot" data-index="6"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Вечерний макияж -->
+    <section id="evening" class="service-section">
+        <div class="service-container">
+            <div class="service-header">
+                <div class="service-icon">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <h2 class="service-title">Вечерний макияж</h2>
+                <p class="service-subtitle">Гламурный, выразительный макияж для вечеринки, торжественного события, свидания или похода в театр. Идеальный акцент для вашего вечернего образа.</p>
+            </div>
+            
+            <div class="service-content">
+                <div class="service-gallery" id="evening-gallery">
+                    <img src="5296629892671803641 (1).jpg" alt="Вечерний макияж" class="gallery-item active">
+                    <img src="5296629892671803653.jpg" alt="Вечерний макияж 2" class="gallery-item">
+                    <img src="5296629892671803631.jpg" alt="Вечерний макияж 3" class="gallery-item">
+                    <img src="5296629892671803644.jpg" alt="Вечерний макияж 4" class="gallery-item">
+                    <img src="5296629892671803645.jpg" alt="Вечерний макияж 5" class="gallery-item">
+                    <img src="5296629892671803643.jpg" alt="Вечерний макияж 6" class="gallery-item">
+                    
+                    <button class="gallery-nav prev">‹</button>
+                    <button class="gallery-nav next">›</button>
+                    
+                    <div class="gallery-controls">
+                        <div class="gallery-dot active" data-index="0"></div>
+                        <div class="gallery-dot" data-index="1"></div>
+                        <div class="gallery-dot" data-index="2"></div>
+                        <div class="gallery-dot" data-index="3"></div>
+                        <div class="gallery-dot" data-index="4"></div>
+                        <div class="gallery-dot" data-index="5"></div>
+                        
+                    </div>
+                </div>
+                
+                <div class="service-description">
+                    <p>Вечерний макияж — это игра контрастов, ярких акцентов и безупречного исполнения. В вечернем освещении макияж должен быть более выразительным, поэтому я использую насыщенные оттенки, мерцающие текстуры и техники, которые создают эффект "вау" при искусственном свете.</p>
+                    
+                    <p>Я помогу подобрать макияж, который будет гармонировать с вашим нарядом, прической и аксессуарами. Мы создадим образ, который запомнится вам и окружающим на всю ночь.</p>
+                    
+                    <ul class="service-features">
+                        <li>Акцент на глаза или губы (по вашему выбору)</li>
+                        <li>Использование мерцающих пигментов и глиттера</li>
+                        <li>Техники контуринга для вечернего образа</li>
+                        <li>Стойкий макияж для длительных мероприятий</li>
+                        <li>Гармонизация макияжа с нарядом и прической</li>
+                    </ul>
+                    
+                    <div class="price-tag">от 80 BYN</div>
+                    
+                    <a href="index.html#appointment" class="service-book-btn">Записаться на вечерний макияж</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="page-footer">
+        <div class="inner -visible">
+            <ul class="social-links js-social-links">
+                <li class="item">
+                    <a title="https://vk.com/id266883086" class="link" target="_blank" rel="noopener noreferrer" href="https://vk.com/id266883086">
+                        <i class="fab fa-vk"></i>
+                    </a>
+                </li>
+                <li class="item">
+                    <a title="https://wa.me/375295485739" class="link" target="_blank" rel="noopener noreferrer" href="https://wa.me/375295485739">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </li>
+                <li class="item">
+                    <a title="https://t.me/Artemeva05" class="link" target="_blank" rel="noopener noreferrer" href="https://t.me/Artemeva05">
+                        <i class="fab fa-telegram-plane"></i>
+                    </a>
+                </li>
+                <li class="item">
+                    <a title="tel:+375295485739" class="link" target="_blank" rel="noopener noreferrer" href="tel:+375295485739">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </li>
+            </ul>
+            <div class="footer-content text-section wysiwyg">
+                <p>Визажист Минск, Беларусь&nbsp;</p>
+                <p>all_artemeva05@mail.ru&nbsp;</p>
+                <p>Артемьева Алина Андреевна&nbsp;</p>
+                <p>ИНН 593051905586</p>
+                <p><br></p>
+            </div>
+            <div class="branding"> 
+                <a>&copy; 2025 Alina Artemeva. Все права защищены.</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Галерея для каждой секции
+        function initGallery(galleryId) {
+            const gallery = document.getElementById(galleryId);
+            if (!gallery) return;
+            
+            const items = gallery.querySelectorAll('.gallery-item');
+            const dots = gallery.querySelectorAll('.gallery-dot');
+            const prevBtn = gallery.querySelector('.gallery-nav.prev');
+            const nextBtn = gallery.querySelector('.gallery-nav.next');
+            
+            let currentIndex = 0;
+            
+            function showSlide(index) {
+                console.log(`Показываем слайд ${index} из ${items.length}`);
+                
+                // Скрыть все слайды
+                items.forEach(item => item.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                
+                // Проверить, что индекс в пределах допустимого
+                if (index < 0) index = items.length - 1;
+                if (index >= items.length) index = 0;
+                
+                // Показать нужный слайд
+                items[index].classList.add('active');
+                if (dots[index]) {
+                    dots[index].classList.add('active');
+                }
+                currentIndex = index;
+            }
+            
+            // Обработчики для точек
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    console.log(`Клик по точке ${index}`);
+                    showSlide(index);
+                });
+            });
+            
+            // Обработчики для кнопок навигации
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    console.log('Предыдущий слайд');
+                    let newIndex = currentIndex - 1;
+                    if (newIndex < 0) newIndex = items.length - 1;
+                    showSlide(newIndex);
+                });
+            }
+            
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    console.log('Следующий слайд');
+                    let newIndex = currentIndex + 1;
+                    if (newIndex >= items.length) newIndex = 0;
+                    showSlide(newIndex);
+                });
+            }
+            
+            // Автопрокрутка
+            let autoSlide = setInterval(() => {
+                let newIndex = currentIndex + 1;
+                if (newIndex >= items.length) newIndex = 0;
+                showSlide(newIndex);
+            }, 5000);
+            
+            // Остановка автопрокрутки при наведении
+            gallery.addEventListener('mouseenter', () => clearInterval(autoSlide));
+            gallery.addEventListener('mouseleave', () => {
+                autoSlide = setInterval(() => {
+                    let newIndex = currentIndex + 1;
+                    if (newIndex >= items.length) newIndex = 0;
+                    showSlide(newIndex);
+                }, 5000);
+            });
+            
+            // Инициализация первого слайда
+            showSlide(0);
+        }
+        
+        // Инициализация всех галерей
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Документ загружен, инициализация галерей...');
+            initGallery('wedding-gallery');
+            initGallery('day-gallery');
+            initGallery('creative-gallery');
+            initGallery('evening-gallery');
+            
+            // Подсветка активного пункта навигации
+            const sections = document.querySelectorAll('.service-section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            function highlightNav() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (window.pageYOffset >= sectionTop - 200) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', highlightNav);
+            
+            // Анимация появления элементов при прокрутке
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in-up');
+                    }
+                });
+            }, observerOptions);
+            
+            // Наблюдаем за всеми секциями услуг
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Плавная прокрутка к якорям
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    
+                    // Пропускаем ссылки на другие страницы
+                    if (href.includes('.html')) return;
+                    
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+        
+        // Выделение активной секции при загрузке с якорем
+        window.addEventListener('load', () => {
+            const hash = window.location.hash;
+            if (hash) {
+                const target = document.querySelector(hash);
+                if (target) {
+                    setTimeout(() => {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
